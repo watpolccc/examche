@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <title>ตารางสอบปลายภาค</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#"><span>E</span><div><b>ExamFlow</b><small>ตารางสอบปลายภาค</small></div></a>
+    <div class="updated"><i id="syncDot"></i><span>อัปเดตล่าสุด</span><b id="updatedAt">กำลังโหลด…</b></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div><p>FINAL EXAM SCHEDULE</p><h1>ตารางสอบปลายภาค</h1><span>ตรวจสอบวัน เวลา และรายวิชาสอบของห้องเรียน</span></div>
+      <label>ห้องเรียน<select id="roomFilter"><option value="">ทุกห้องเรียน</option></select></label>
+    </section>
+
+    <section class="summary" id="summary"></section>
+    <div class="notice" id="errorBox" hidden></div>
+    <div id="schedules"></div>
+    <div class="empty" id="empty" hidden>ยังไม่มีข้อมูลตารางสอบ</div>
+  </main>
+
+  <dialog id="detailDialog">
+    <div class="dialog-head"><div><small>EXAM DETAIL</small><h2 id="detailTitle">รายละเอียดการสอบ</h2></div><button id="closeDetail" aria-label="ปิด">×</button></div>
+    <div id="detailList"></div>
+  </dialog>
+
+  <footer>ข้อมูลจากงานวัดผลและประเมินผล · ระบบอัปเดตอัตโนมัติทุก 1 นาที</footer>
+  <script src="config.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>
