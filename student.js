@@ -28,7 +28,7 @@ function render(){
   const selected=$('#roomFilter').value,days=['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'],slots=Array.from({length:10},(_,i)=>450+i*60);
   const scheduleRecords=records.filter(record=>!isHigherVocational(record));
   const rooms=[...new Set(scheduleRecords.map(r=>String(r.room||'ไม่ระบุห้อง').trim()||'ไม่ระบุห้อง'))].sort((a,b)=>a.localeCompare(b,'th'));
-  const current=selected;$('#roomFilter').innerHTML='<option value="">ทุกห้องเรียน</option>'+rooms.map(room=>`<option value="${esc(room)}">${esc(room)}</option>`).join('');$('#roomFilter').value=rooms.includes(current)?current:'';
+  const current=selected;$('#roomFilter').innerHTML=rooms.map(room=>`<option value="${esc(room)}">${esc(room)}</option>`).join('')+'<option value="">ทุกห้องเรียน</option>';$('#roomFilter').value=rooms.includes(current)?current:'';
   const scoped=scheduleRecords.filter(r=>!current||String(r.room||'ไม่ระบุห้อง').trim()===current);
   const exams=scoped.filter(r=>!special(r)&&r.date&&r.start&&r.end);
   const notes=scoped.filter(special);
