@@ -1,49 +1,85 @@
-<!doctype html>
-<html lang="th">
+<!DOCTYPE html>
+<html lang="th" class="mourning">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#14213d">
-  <meta name="description" content="ตารางสอบปลายภาค ตรวจสอบวัน เวลา และรายวิชาสอบของแต่ละห้องเรียน">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ExamFlow | ตารางสอบปลายภาค">
-  <meta property="og:description" content="ตรวจสอบวัน เวลา และรายวิชาสอบของแต่ละห้องเรียน">
-  <meta property="og:image" content="https://watpolccc.github.io/examche/logo.svg">
-  <meta property="og:url" content="https://watpolccc.github.io/examche/">
-  <title>ExamFlow | ตารางสอบปลายภาค</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="logo.svg">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="student.css?v=20260903-1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตารางสอบปลายภาค | งานวัดผลและประเมินผล วิทยาลัยพณิชยการเชตุพน</title>
+    <meta name="description" content="ตรวจสอบวัน เวลา และรายวิชาสอบปลายภาคของแต่ละห้องเรียน วิทยาลัยพณิชยการเชตุพน">
+    <meta name="theme-color" content="#7b2617">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ตารางสอบปลายภาค | วิทยาลัยพณิชยการเชตุพน">
+    <meta property="og:description" content="ตรวจสอบวัน เวลา และรายวิชาสอบของแต่ละห้องเรียน">
+    <meta property="og:image" content="https://watpolccc.github.io/examche/assets/img/college-emblem.png">
+    <meta property="og:url" content="https://watpolccc.github.io/examche/">
+    <link rel="icon" type="image/png" href="assets/img/college-emblem.png">
+    <link rel="apple-touch-icon" href="assets/img/college-emblem.png">
+    <link rel="manifest" href="site.webmanifest">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("mourningMode");
+                if (saved === "on") document.documentElement.classList.add("mourning");
+                if (saved === "off") document.documentElement.classList.remove("mourning");
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="shared/theme.css?v=20261207b">
+    <link rel="stylesheet" href="exam/exam.css?v=20261207b">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "./shared/site-chrome.js": "./shared/site-chrome.js?v=20261207b",
+            "./shared/terms-data.js": "./shared/terms-data.js?v=20261207b",
+            "./shared/visuals.js": "./shared/visuals.js?v=20261207b",
+            "./exam/schedule.js": "./exam/schedule.js?v=20261207b"
+        }
+    }
+    </script>
+    <script type="module" src="exam/exam.js?v=20261207b"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="#"><img src="favicon.svg" alt="โลโก้ ExamFlow"><div><b>ExamFlow</b><small>ตารางสอบปลายภาค</small></div></a>
-    <div class="updated"><i id="syncDot"></i><span>อัปเดตล่าสุด</span><b id="updatedAt">กำลังโหลด…</b></div>
-  </header>
+    <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+    <header data-site-header></header>
 
-  <main>
-    <section class="intro">
-      <div><p>FINAL EXAM SCHEDULE</p><h1>ตารางสอบปลายภาค</h1><span>ตรวจสอบวัน เวลา และรายวิชาสอบของห้องเรียน</span></div>
-      <label>ห้องเรียน<select id="roomFilter"><option value="">- เลือกห้องเรียน -</option></select></label>
-    </section>
+    <main id="main">
+        <div class="exam-head">
+            <div class="container exam-head__inner">
+                <div>
+                    <p class="exam-head__eyebrow">FINAL EXAM SCHEDULE</p>
+                    <h1 class="exam-head__title">ตารางสอบปลายภาค</h1>
+                    <p class="exam-head__lead">ตรวจสอบวัน เวลา และรายวิชาสอบของห้องเรียน</p>
+                    <p class="exam-head__updated" id="updated-at" aria-live="polite"></p>
+                </div>
+                <div class="exam-head__tools">
+                    <div class="field">
+                        <label class="field__label" for="term-select">ภาคเรียน</label>
+                        <select class="select" id="term-select"></select>
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="room-select">ห้องเรียน</label>
+                        <select class="select" id="room-select"><option value="">- เลือกห้องเรียน -</option></select>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <section class="summary" id="summary"></section>
-    <div class="notice" id="errorBox" hidden></div>
-    <div id="schedules"></div>
-    <div class="empty" id="empty">กรุณาเลือกห้องเรียนเพื่อดูตารางสอบ</div>
-  </main>
+        <div class="container exam-body">
+            <div class="notice notice--info load-status" data-load-status role="status" aria-live="polite">กำลังโหลดข้อมูลล่าสุด…</div>
+            <div class="summary" id="summary"></div>
+            <div id="schedules"></div>
+            <div id="empty" hidden></div>
+        </div>
+    </main>
 
-  <dialog id="detailDialog">
-    <div class="dialog-head"><div><small>EXAM DETAIL</small><h2 id="detailTitle">รายละเอียดการสอบ</h2></div><button id="closeDetail" aria-label="ปิด">×</button></div>
-    <div id="detailList"></div>
-  </dialog>
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+        <div class="detail-dialog__head">
+            <div><small>EXAM DETAIL</small><h2 id="detail-title">รายละเอียดการสอบ</h2></div>
+            <button type="button" class="detail-dialog__close" id="close-detail" aria-label="ปิด">×</button>
+        </div>
+        <div id="detail-list"></div>
+    </dialog>
 
-  <footer>ข้อมูลจากงานวัดผลและประเมินผล · ระบบอัปเดตอัตโนมัติทุก 1 นาที</footer>
-  <script src="config.js?v=20260804-2"></script>
-  <script src="student.js?v=20260903-1"></script>
+    <footer data-site-footer></footer>
 </body>
 </html>

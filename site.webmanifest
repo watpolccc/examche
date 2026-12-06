@@ -1,17 +1,12 @@
 {
-  "name": "ExamFlow | ตารางสอบปลายภาค",
-  "short_name": "ExamFlow",
+  "name": "ตารางสอบปลายภาค | วิทยาลัยพณิชยการเชตุพน",
+  "short_name": "ตารางสอบ",
   "description": "ตรวจสอบวัน เวลา และรายวิชาสอบของแต่ละห้องเรียน",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f6fa",
-  "theme_color": "#14213d",
+  "background_color": "#f4f5f7",
+  "theme_color": "#7b2617",
   "icons": [
-    {
-      "src": "logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "assets/img/college-emblem.png", "sizes": "any", "type": "image/png", "purpose": "any" }
   ]
 }
