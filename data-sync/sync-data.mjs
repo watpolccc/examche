@@ -1,6 +1,7 @@
-import { readFile, writeFile, rename, mkdir } from "node:fs/promises";
+import { readFile, writeFile, rename, mkdir, appendFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { findClashes, formatClash } from "./clashes.mjs";
 
 export const MAX_SOURCE_CHARS = 20_000_000;
 export const HEARTBEAT_MS = 23 * 60 * 60 * 1000;
@@ -67,11 +68,13 @@ export async function syncTerm({ term, termsDir, fetchImpl = fetch, clock = () =
     const now = clock();
     const snapshot = { termId: term.id, records: payload.data.map(compactRecord) };
     const outputPath = join(termsDir, `${term.id}.json`);
+    const clashes = findClashes(snapshot.records);
+    const extra = clashes.length ? { clashes } : {};
     if (!shouldWrite(await readJson(outputPath), snapshot, now.getTime())) {
-        return { id: term.id, written: false, records: snapshot.records.length };
+        return { id: term.id, written: false, records: snapshot.records.length, ...extra };
     }
     await writeAtomically(outputPath, `${JSON.stringify({ ...snapshot, syncedAt: now.toISOString() })}\n`);
-    return { id: term.id, written: true, records: snapshot.records.length };
+    return { id: term.id, written: true, records: snapshot.records.length, ...extra };
 }
 
 export async function syncAll({ manifestPath, termsDir, fetchImpl = fetch, clock = () => new Date() }) {
@@ -97,7 +100,22 @@ async function main() {
             ? `failed ${result.id}, keeping previous data: ${result.error}`
             : `${result.written ? "updated" : "unchanged"} ${result.id} records=${result.records}`);
     }
+    const report = clashReport(results);
+    if (report) {
+        console.log(report);
+        if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `${report}\n`);
+    }
     if (results.some(result => result.error)) process.exitCode = 1;
+}
+
+export function clashReport(results) {
+    const lines = [];
+    for (const result of results) {
+        if (!result.clashes?.length) continue;
+        lines.push(`### ${result.id}: ${result.clashes.length} room clash(es) / ห้องสอบหรือห้องเรียนชนกัน ${result.clashes.length} รายการ`);
+        for (const clash of result.clashes) lines.push(`- ${formatClash(clash)}`);
+    }
+    return lines.join("\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

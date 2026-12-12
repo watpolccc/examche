@@ -47,3 +47,21 @@ test("at most one term is live per source URL", () => {
     const live = terms.filter(term => term.live).map(term => term.sourceUrl);
     assert.equal(new Set(live).size, live.length);
 });
+
+test("every live term has a source URL and only one term is live", () => {
+    const { terms } = JSON.parse(read("data/terms.json"));
+    const live = terms.filter(term => term.live);
+    assert.equal(live.length, 1, "exactly one term should be live");
+    for (const term of live) assert.match(term.sourceUrl ?? "", /^https:\/\//, `${term.id} needs a sourceUrl`);
+});
+
+test("no two terms share a source URL, so a copied entry cannot overwrite an old term", () => {
+    const { terms } = JSON.parse(read("data/terms.json"));
+    const urls = terms.map(term => term.sourceUrl).filter(Boolean);
+    assert.equal(new Set(urls).size, urls.length);
+});
+
+test("term ids are safe file names", () => {
+    const { terms } = JSON.parse(read("data/terms.json"));
+    for (const term of terms) assert.match(term.id, /^[\w-]+$/);
+});
