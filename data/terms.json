@@ -1,9 +1,15 @@
 {
   "terms": [
     {
+      "id": "2569-2",
+      "label": "ภาคเรียนที่ 2/2569",
+      "live": true,
+      "sourceUrl": "https://script.google.com/macros/s/AKfycbw1OYzzNe8sxIQT3b1u7QQ_rUns78Z-nCatF93C9ghIS5iocv-HNwWZSnFcM5ahLLGV/exec"
+    },
+    {
       "id": "2569-1",
       "label": "ภาคเรียนที่ 1/2569",
-      "live": true,
+      "live": false,
       "sourceUrl": "https://script.google.com/a/macros/chetupon.ac.th/s/AKfycby8T5vwEwLAC4PhVEoU1Xz3PyX7UatX14yk0mtpuvf4epVK07ck1C8YKIR1wOdHA_mE3w/exec"
     }
   ]
